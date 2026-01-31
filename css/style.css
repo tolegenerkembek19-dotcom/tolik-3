@@ -1,0 +1,54 @@
+/* === VARIABLES === */
+:root {
+  --bg: #111;
+  --text: #f0f0f5;
+  --accent: #ff5c7a;
+  --muted: #ccc;
+}
+
+/* === RESET === */
+* { margin:0; padding:0; box-sizing:border-box; font-family:Inter,Arial,sans-serif; }
+html { scroll-behavior:smooth; }
+body { background: linear-gradient(120deg,#070707,#1c1c1c); color:var(--text); overflow-x:hidden; }
+
+/* === CONTAINER === */
+.container { width:90%; max-width:1100px; margin:auto; padding:40px 0; }
+
+/* === HERO === */
+.hero h1, .hero p { margin-bottom:20px; }
+.hero h1 { font-size:48px; line-height:1.2; color: var(--accent); }
+.hero p { font-size:20px; color: var(--muted); }
+
+/* === PACKAGES === */
+.packages-grid { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:30px; }
+.package { background: linear-gradient(135deg,#ff5c7a,#ffa347); color:#fff; padding:25px; border-radius:16px; flex:1 1 250px; min-width:250px; box-shadow:0 15px 40px rgba(0,0,0,.4); transition: transform .5s ease, box-shadow .5s ease; }
+.package:hover { transform:translateY(-10px); box-shadow:0 25px 60px rgba(0,0,0,.5); }
+.packages h2 { text-align:center; margin-bottom:30px; font-size:36px; }
+
+/* === ABOUT === */
+.about-flex { display:flex; gap:25px; flex-wrap:wrap; align-items:center; }
+.about-photo { width:180px; border-radius:50%; box-shadow:0 20px 40px rgba(0,0,0,.5); transition: transform .4s ease; }
+.about-photo:hover { transform:scale(1.05); }
+
+/* === CONTACT === */
+.contact .contacts a { color:#fff; margin-right:15px; text-decoration:none; font-size:16px; }
+.btn { display:inline-block; margin-top:20px; padding:14px 40px; background:var(--accent); color:#fff; text-decoration:none; border-radius:12px; font-size:17px; transition:.4s ease; }
+.btn:hover { transform:translateY(-3px); box-shadow:0 20px 50px rgba(255,92,122,.45); }
+
+/* === FOOTER === */
+footer { text-align:center; padding:40px; color:var(--muted); }
+
+/* === REVEAL ANIMATIONS === */
+.reveal-left, .reveal-right, .reveal-bottom { opacity:0; transition:1s ease; }
+.reveal-left { transform:translateX(-50px); }
+.reveal-right { transform:translateX(50px); }
+.reveal-bottom { transform:translateY(50px); }
+.reveal.active { opacity:1; transform:translateX(0) translateY(0); }
+
+/* === RESPONSIVE === */
+@media(max-width:768px){
+  .hero h1 { font-size:32px; }
+  .hero p { font-size:16px; }
+  .packages-grid { flex-direction:column; }
+  .about-flex { flex-direction:column; }
+}
